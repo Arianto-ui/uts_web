@@ -10,8 +10,8 @@
                     <a class="nav-link {{ request()->routeIs('biodata.index') ? 'active' : '' }}" href="{{ route('biodata.index') }}">Home</a>
                 </li>
                 <li class="nav-item"><a class="nav-link" href="#">Features</a></li>
-                <li class="nav-item"><a class="nav-link" href="#">(Masukkan Nama)</a></li>
-                <li class="nav-item"><a class="nav-link disabled" aria-disabled="true">(Masukkan NIM)</a></li>
+                <li class="nav-item"><a class="nav-link" href="#">(Arianto | Muhammad Riza Saputra Idris)</a></li>
+          <li class="nav-item"><a class="nav-link disabled" aria-disabled="true">(24010410006 | 24010410020)</a></li>
             </ul>
         </div>
     </div>

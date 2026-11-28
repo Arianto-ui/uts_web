@@ -7,6 +7,6 @@
         <li class="nav-item"><a href="#" class="nav-link px-2">About</a></li>
     </ul>
     <p class="text-center text-body-secondary mb-0">
-        © 2025 Dibuat Sejujurjurnya Oleh Team (Masukkan Nama ketua) dan (Masukkan Nama Anggota) Tanpa Mencotek dari Tim Lain
+        © 2026 Dibuat Sejujurjurnya Oleh Team (Arianto(24010410006)) dan (Muhammad Riza Saputra Idris(24010410020)) Tanpa Mencotek dari Tim Lain
     </p>
 </footer>
