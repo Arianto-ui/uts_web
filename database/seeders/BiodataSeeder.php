@@ -14,13 +14,13 @@ class BiodataSeeder extends Seeder
                 'nama' => 'Contoh Mahasiswa 1',
                 'nim' => '24010410001',
                 'deskripsi' => 'Data awal dari Seeder dengan foto URL internet.',
-                'foto' => 'https://static.wikia.nocookie.net/naruto/images/7/70/Naruto_newshot.jpg/revision/latest?cb=20141107130405&path-prefix=id',
+                'foto' => 'https://assets.goal.com/images/v3/bltd58c4d60ecd9275e/GOAL_-_Blank_WEB_-_Facebook_-_2023-06-13T135350.847.png?auto=webp&format=pjpg&width=3840&quality=60',
             ],
             [
                 'nama' => 'Contoh Mahasiswa 2',
                 'nim' => '24010410002',
                 'deskripsi' => 'Data awal kedua dari Seeder dengan foto URL internet.',
-                'foto' => 'https://static.wikia.nocookie.net/naruto/images/2/21/Sasuke_Part_1.png/revision/latest/scale-to-width-down/1200?cb=20170716092103',
+                'foto' => 'https://static.independent.co.uk/s3fs-public/thumbnails/image/2016/07/10/20/cristiano-ronaldo2.jpg?width=1200&height=1200&fit=crop',
             ],
         ];
 
