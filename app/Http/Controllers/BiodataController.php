@@ -35,41 +35,41 @@ class BiodataController extends Controller
             ->with('success', 'Biodata berhasil ditambahkan.');
     }
 
-    public function edit(Biodata $biodata)
+    public function edit(Biodata $biodatum)
     {
-        return view('biodata.edit', compact('biodata'));
+        return view('biodata.edit', compact('biodatum'));
     }
 
-    public function update(Request $request, Biodata $biodata)
+    public function update(Request $request, Biodata $biodatum)
     {
         $data = $this->validatedData($request);
 
         if ($request->hasFile('foto')) {
-            if ($biodata->foto && Storage::disk('public')->exists($biodata->foto)) {
-                Storage::disk('public')->delete($biodata->foto);
+            if (!empty($biodatum->foto) && Storage::disk('public')->exists($biodatum->foto)) {
+                Storage::disk('public')->delete($biodatum->foto);
             }
 
             $data['foto'] = $request->file('foto')->store('foto', 'public');
         }
 
-        $biodata->update($data);
+        $biodatum->update($data);
 
         return redirect()
             ->route('biodata.index')
-            ->with('success', 'Biodata berhasil diperbarui.');
+            ->with('success', 'Data berhasil diperbarui');
     }
 
-    public function destroy(Biodata $biodata)
+    public function destroy(Biodata $biodatum)
     {
-        if ($biodata->foto && Storage::disk('public')->exists($biodata->foto)) {
-            Storage::disk('public')->delete($biodata->foto);
+        if (!empty($biodatum->foto) && Storage::disk('public')->exists($biodatum->foto)) {
+        Storage::disk('public')->delete($biodatum->foto);
         }
 
-        $biodata->delete();
+        $biodatum->delete();
 
         return redirect()
             ->route('biodata.index')
-            ->with('success', 'Biodata berhasil dihapus.');
+            ->with('success', 'Data berhasil dihapus');
     }
 
     private function validatedData(Request $request): array

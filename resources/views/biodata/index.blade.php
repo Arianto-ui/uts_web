@@ -11,58 +11,62 @@
     </div>
 
     {{-- Daftar biodata --}}
-    @foreach ($biodatas as $b)
-        @php
-            $fotoUrl = 'https://placehold.co/600x600?text=No+Foto';
+    @foreach ($biodatas as $item)
+    @php
+        $fotoUrl = 'https://placehold.co/600x600?text=No+Foto';
 
-            if (!empty($b->foto)) {
-                $path = str_replace('\\', '/', trim($b->foto));
+        if (!empty($item->foto)) {
+            $path = str_replace('\\', '/', trim($item->foto));
 
-                if (\Illuminate\Support\Str::startsWith($path, ['http://', 'https://'])) {
-                    $fotoUrl = $path;
-                } elseif (preg_match('/^[A-Za-z]:\//', $path)) {
-                    // Jika pernah tersimpan path Windows (C:/... atau D:/...), arahkan ke file dengan nama sama di storage/foto
-                    $fotoUrl = asset('storage/foto/' . basename($path));
+            if (\Illuminate\Support\Str::startsWith($path, ['http://', 'https://'])) {
+                $fotoUrl = $path;
+            } elseif (preg_match('/^[A-Za-z]:\//', $path)) {
+                // Jika pernah tersimpan path Windows (C:/... atau D:/...), arahkan ke file dengan nama sama di storage/foto
+                $fotoUrl = asset('storage/foto/' . basename($path));
+            } else {
+                $cleanPath = ltrim($path, '/');
+                if (\Illuminate\Support\Str::startsWith($cleanPath, 'storage/')) {
+                    $fotoUrl = asset($cleanPath);
+                } elseif (\Illuminate\Support\Str::startsWith($cleanPath, 'public/')) {
+                    $fotoUrl = asset('storage/' . \Illuminate\Support\Str::after($cleanPath, 'public/'));
                 } else {
-                    $cleanPath = ltrim($path, '/');
-                    if (\Illuminate\Support\Str::startsWith($cleanPath, 'storage/')) {
-                        $fotoUrl = asset($cleanPath);
-                    } elseif (\Illuminate\Support\Str::startsWith($cleanPath, 'public/')) {
-                        $fotoUrl = asset('storage/' . \Illuminate\Support\Str::after($cleanPath, 'public/'));
-                    } else {
-                        $fotoUrl = asset('storage/' . $cleanPath);
-                    }
+                    $fotoUrl = asset('storage/' . $cleanPath);
                 }
             }
-        @endphp
+        }
+    @endphp
 
-        <div class="col-md-4">
-            <div class="card card-biodata h-100">
-                <img
-                    src="{{ $fotoUrl }}"
-                    alt="Foto {{ $b->nama }}"
-                    class="foto"
-                    loading="lazy"
-                    onerror="this.onerror=null;this.src='https://placehold.co/600x600?text=Foto+Tidak+Ditemukan';"
-                >
-                <div class="card-body d-flex flex-column">
-                    <h5 class="card-title fw-bold mb-1">{{ $b->nama }}</h5>
-                    <p class="text-muted small mb-1">{{ $b->nim }}</p>
-                    <p class="deskripsi mb-3">{{ $b->deskripsi }}</p>
+    <div class="col-md-4">
+        <div class="card card-biodata h-100">
+            <img
+                src="{{ $fotoUrl }}"
+                alt="Foto {{ $item->nama }}"
+                class="foto"
+                loading="lazy"
+                onerror="this.onerror=null;this.src='https://placehold.co/600x600?text=Foto+Tidak+Ditemukan';"
+            >
+            <div class="card-body d-flex flex-column">
+                <h5 class="card-title fw-bold mb-1">{{ $item->nama }}</h5>
+                <p class="text-muted small mb-1">{{ $item->nim }}</p>
+                <p class="deskripsi mb-3">{{ $item->deskripsi }}</p>
 
-                    <div class="aksi d-flex gap-2 mt-auto">
-                        <a href="{{ route('biodata.edit', $b) }}" class="btn btn-outline-primary btn-sm">Edit</a>
-                        <form action="{{ route('biodata.destroy', $b) }}" method="POST"
-                              onsubmit="return confirm('Hapus biodata ini?')">
-                            @csrf
-                            @method('DELETE')
-                            <button type="submit" class="btn btn-outline-danger btn-sm">Hapus</button>
-                        </form>
-                    </div>
+                <div class="aksi d-flex gap-2 mt-auto">
+                    {{-- Tombol Edit --}}
+                    <a href="{{ route('biodata.edit', $item) }}" class="btn btn-primary btn-sm">Edit</a>
+
+                    {{-- Form Hapus --}}
+                    <form action="{{ route('biodata.destroy', $item) }}" method="POST" style="display:inline;">
+                        @csrf
+                        @method('DELETE')
+                        <button type="submit" class="btn btn-danger btn-sm" onclick="return confirm('Yakin hapus data ini?')">
+                            Hapus
+                        </button>
+                    </form>
                 </div>
             </div>
         </div>
-    @endforeach
+    </div>
+@endforeach
 
 </div>
 @endsection
