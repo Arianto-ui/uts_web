@@ -6,5 +6,10 @@ use Illuminate\Database\Eloquent\Model;
 
 class Biodata extends Model
 {
-    protected $fillable = ['nama', 'nim', 'deskripsi', 'foto'];
+    protected $fillable = [
+        'nama',
+        'nim',
+        'deskripsi',
+        'foto',
+    ];
 }

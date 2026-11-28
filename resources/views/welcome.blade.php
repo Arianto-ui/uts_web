@@ -64,7 +64,7 @@
       <!-- Kartu 1 -->
       <div class="col-md-4">
         <div class="card card-biodata h-100">
-          <img class="foto" alt="Foto rizki eka prasodjo" src="https://placehold.co/600x600?text=Foto+1">
+          <img class="foto" alt="Foto rizki eka prasodjo" src="https://i.pinimg.com/originals/8b/5f/3b/8b5f3ba566ca9211bddeaa810ec93e65.jpg">
           <div class="card-body">
             <h5 class="card-title fw-bold mb-1">rizki eka prasodjo</h5>
             <p class="deskripsi">12.11.5866 merupakan master dari uts ini dengan tugas membuat front-end dan mengirimkannya ke grup</p>
