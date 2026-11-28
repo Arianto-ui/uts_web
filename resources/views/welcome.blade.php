@@ -36,8 +36,8 @@
         <ul class="navbar-nav">
           <li class="nav-item"><a class="nav-link active" href="#">Home</a></li>
           <li class="nav-item"><a class="nav-link" href="#">Features</a></li>
-          <li class="nav-item"><a class="nav-link" href="#">(Masukkan Nama)</a></li>
-          <li class="nav-item"><a class="nav-link disabled" aria-disabled="true">(Masukkan NIM)</a></li>
+          <li class="nav-item"><a class="nav-link" href="#">(Arianto | Muhammad Riza Saputra Idris)</a></li>
+          <li class="nav-item"><a class="nav-link disabled" aria-disabled="true">(24010410006 | 24010410020)</a></li>
         </ul>
       </div>
     </div>
@@ -104,7 +104,7 @@
       <li class="nav-item"><a href="#" class="nav-link px-2">About</a></li>
     </ul>
     <p class="text-center text-body-secondary mb-0">
-      © 2025 Dibuat Sejujurjurnya Oleh Team (Masukkan Nama ketua) dan (Masukkan Nama Anggota) Tanpa Mencotek dari Tim Lain
+      © 2026 Dibuat Sejujurjurnya Oleh Team (Arianto(24010410006)) dan (Muhammad Riza Saputra Idris(24010410020)) Tanpa Mencotek dari Tim Lain
     </p>
   </footer>
 
