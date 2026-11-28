@@ -45,10 +45,7 @@ class BiodataController extends Controller
         $data = $this->validatedData($request);
 
         if ($request->hasFile('foto')) {
-            if (!empty($biodatum->foto) && Storage::disk('public')->exists($biodatum->foto)) {
-                Storage::disk('public')->delete($biodatum->foto);
-            }
-
+            $this->deleteLocalFoto($biodatum);
             $data['foto'] = $request->file('foto')->store('foto', 'public');
         }
 
@@ -61,15 +58,28 @@ class BiodataController extends Controller
 
     public function destroy(Biodata $biodatum)
     {
-        if (!empty($biodatum->foto) && Storage::disk('public')->exists($biodatum->foto)) {
-        Storage::disk('public')->delete($biodatum->foto);
-        }
-
+        $this->deleteLocalFoto($biodatum);
         $biodatum->delete();
 
         return redirect()
             ->route('biodata.index')
             ->with('success', 'Data berhasil dihapus');
+    }
+
+    private function deleteLocalFoto(Biodata $biodatum): void
+    {
+        if (empty($biodatum->foto) || $biodatum->isExternalFoto()) {
+            return;
+        }
+
+        $cleanPath = ltrim(str_replace('\\', '/', $biodatum->foto), '/');
+        if (str_starts_with($cleanPath, 'storage/')) {
+            $cleanPath = substr($cleanPath, strlen('storage/'));
+        }
+
+        if (Storage::disk('public')->exists($cleanPath)) {
+            Storage::disk('public')->delete($cleanPath);
+        }
     }
 
     private function validatedData(Request $request): array
