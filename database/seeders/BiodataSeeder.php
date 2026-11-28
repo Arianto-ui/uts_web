@@ -11,9 +11,9 @@ class BiodataSeeder extends Seeder
     {
         $items = [
             [
-                'nama' => 'Contoh Mahasiswa 1',
-                'nim' => '24010410001',
-                'deskripsi' => 'Data awal dari Seeder dengan foto URL internet.',
+                'nama' => 'Arianto',
+                'nim' => '24010410006',
+                'deskripsi' => 'merupakan master dari uts ini dengan tugas membuat front-end dan mengirimkanya ke grup.',
                 'foto' => 'https://assets.goal.com/images/v3/bltd58c4d60ecd9275e/GOAL_-_Blank_WEB_-_Facebook_-_2023-06-13T135350.847.png?auto=webp&format=pjpg&width=3840&quality=60',
             ],
             [
